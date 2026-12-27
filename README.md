@@ -57,26 +57,34 @@ Python, aiogram 3, SQLite; работает в режиме long polling на т
 - Напоминания не отправляются, если начало вебинара уже наступило.
 
 ## Переменные окружения
-- `WEBINAR_BOT_TOKEN`: токен отдельного бота от @BotFather.
+- `WEBINAR_BOT_TOKEN`: токен отдельного бота от @BotFather (`/newbot`).
 - `WEBINAR_DB_PATH`: путь к SQLite-файлу (по умолчанию `webinar.db`).
 - `WEBINAR_START_AT`: начало вебинара в ISO 8601 с часовым поясом, например `2026-12-10T19:00:00+03:00` (МСК).
 - `WEBINAR_LINK`: ссылка на трансляцию вебинара.
-- `CHECKLIST_LINK`: ссылка на чек-лист (PDF или Google Docs).
+- `CHECKLIST_LINK`: ссылка на чек-лист. По умолчанию это PDF в этом публичном репозитории:
+  `https://raw.githubusercontent.com/melnikovad74/telegram-expense-bot/main/webinar_assets/checklist.pdf`
+  (сработает после мержа в `main`, участникам не нужен Google-аккаунт).
 
-## Профиль бота (BotFather)
-Название, описание и аватарку задайте через @BotFather:
-- `/setname` — 📉 Ошибки в отделе продаж | Вебинар 10.12
-- `/setdescription` — текст описания из ТЗ
-- `/setuserpic` — файл `webinar_assets/avatar.png`
-
-Исходники картинок из ТЗ лежат в `webinar_assets/` (`avatar.png`, `description.png`).
+## Чек-лист и профиль бота
+- Чек-лист подарка: `webinar_assets/checklist.pdf`, текстовый источник для правок — `webinar_assets/checklist.md`.
+- Название и описания бота настраиваются автоматически скриптом `scripts/set_webinar_profile.py`
+  (токен из `WEBINAR_BOT_TOKEN`, дата подставляется из `WEBINAR_START_AT`).
+- В @BotFather достаточно создать бота командой `/newbot`. Аватар задаётся опционально:
+  `/setuserpic` — файл `webinar_assets/avatar.png` (аватар недоступен через Bot API).
+  Исходники картинок из ТЗ: `webinar_assets/avatar.png`, `webinar_assets/description.png`.
 
 ## Развёртывание на Oracle Cloud VPS
 1. Установите базовый бот по `deploy/oracle/README.md`.
 2. Выполните `chmod +x deploy/oracle/install_webinar.sh` и `sudo ./deploy/oracle/install_webinar.sh`.
-3. Заполните `/etc/telegram-webinar-bot.env`: токен второго бота, `WEBINAR_START_AT`, `WEBINAR_LINK`, `CHECKLIST_LINK`.
-4. Запустите `sudo systemctl start telegram-webinar-bot`.
-5. Проверьте логи: `sudo journalctl -u telegram-webinar-bot -n 50 --no-pager`.
-6. Отправьте боту `/start` и нажмите «Получить!».
+3. Заполните `/etc/telegram-webinar-bot.env`: токен второго бота, актуальную дату `WEBINAR_START_AT` и `WEBINAR_LINK`.
+   `CHECKLIST_LINK` уже предзаполнен.
+4. Настройте название и описание бота:
+   ```bash
+   sudo bash -c 'set -a; source /etc/telegram-webinar-bot.env; set +a; \
+     /opt/telegram-expense-bot/.venv/bin/python /opt/telegram-expense-bot/scripts/set_webinar_profile.py'
+   ```
+5. Запустите `sudo systemctl start telegram-webinar-bot`.
+6. Проверьте логи: `sudo journalctl -u telegram-webinar-bot -n 50 --no-pager`.
+7. Отправьте боту `/start` и нажмите «Получить!».
 
 Локальный запуск: скопируйте `.env.example` в `.env`, заполните значения и выполните `python webinar_bot.py`.

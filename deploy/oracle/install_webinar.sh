@@ -33,16 +33,16 @@ WEBINAR_BOT_TOKEN=PASTE_NEW_TOKEN_HERE
 WEBINAR_DB_PATH=/var/lib/telegram-webinar-bot/webinar.db
 WEBINAR_START_AT=2026-12-10T19:00:00+03:00
 WEBINAR_LINK=PASTE_WEBINAR_LINK_HERE
-CHECKLIST_LINK=PASTE_CHECKLIST_LINK_HERE
+CHECKLIST_LINK=https://raw.githubusercontent.com/melnikovad74/telegram-expense-bot/main/webinar_assets/checklist.pdf
 EOF
   chmod 600 "$ENV_FILE"
   chown root:root "$ENV_FILE"
   echo
   echo "Created $ENV_FILE. Fill in:"
-  echo "  WEBINAR_BOT_TOKEN   - new token from @BotFather"
+  echo "  WEBINAR_BOT_TOKEN   - new token from @BotFather (/newbot)"
   echo "  WEBINAR_START_AT    - webinar start, ISO 8601 with timezone (Moscow is +03:00)"
   echo "  WEBINAR_LINK        - link to the broadcast"
-  echo "  CHECKLIST_LINK      - link to the checklist (PDF or Google Docs)"
+  echo " CHECKLIST_LINK      - prefilled: checklist PDF from this public repo (works after merge to main)"
 fi
 
 cat > "/etc/systemd/system/$SERVICE_NAME.service" <<EOF

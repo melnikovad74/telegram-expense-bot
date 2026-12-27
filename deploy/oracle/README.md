@@ -30,7 +30,11 @@ To add the webinar bot on the same VM (long polling + in-process reminder task, 
 
 1. `chmod +x deploy/oracle/install_webinar.sh`
 2. `sudo ./deploy/oracle/install_webinar.sh`
-3. Fill in `/etc/telegram-webinar-bot.env`: a NEW token for the second bot from @BotFather,
-   `WEBINAR_START_AT` in ISO 8601 with timezone (Moscow is `+03:00`), `WEBINAR_LINK`, `CHECKLIST_LINK`.
-4. `sudo systemctl start telegram-webinar-bot`
-5. Check: `sudo journalctl -u telegram-webinar-bot -n 50 --no-pager`
+3. Fill in `/etc/telegram-webinar-bot.env`: a NEW token for the second bot from @BotFather (`/newbot`),
+   `WEBINAR_START_AT` in ISO 8601 with timezone (Moscow is `+03:00`), `WEBINAR_LINK`.
+   `CHECKLIST_LINK` is prefilled with the checklist PDF from this public repository.
+4. Set the bot name and descriptions (date is taken from `WEBINAR_START_AT`):
+   `sudo bash -c 'set -a; source /etc/telegram-webinar-bot.env; set +a; /opt/telegram-expense-bot/.venv/bin/python /opt/telegram-expense-bot/scripts/set_webinar_profile.py'`
+   The avatar is optional and set in BotFather with `/setuserpic` (`webinar_assets/avatar.png`).
+5. `sudo systemctl start telegram-webinar-bot`
+6. Check: `sudo journalctl -u telegram-webinar-bot -n 50 --no-pager`
