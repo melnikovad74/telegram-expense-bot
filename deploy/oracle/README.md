@@ -23,3 +23,14 @@ This deployment uses an Oracle Cloud Infrastructure Always Free VM and systemd. 
    `sudo journalctl -u telegram-expense-bot -n 50 --no-pager`
 
 No inbound ports need to be opened for this bot because it uses Telegram long polling.
+
+## Webinar bot
+
+To add the webinar bot on the same VM (long polling + in-process reminder task, no inbound ports):
+
+1. `chmod +x deploy/oracle/install_webinar.sh`
+2. `sudo ./deploy/oracle/install_webinar.sh`
+3. Fill in `/etc/telegram-webinar-bot.env`: a NEW token for the second bot from @BotFather,
+   `WEBINAR_START_AT` in ISO 8601 with timezone (Moscow is `+03:00`), `WEBINAR_LINK`, `CHECKLIST_LINK`.
+4. `sudo systemctl start telegram-webinar-bot`
+5. Check: `sudo journalctl -u telegram-webinar-bot -n 50 --no-pager`
